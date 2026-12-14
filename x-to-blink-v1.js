@@ -7,8 +7,13 @@
 //   blink://open/article/<id>
 // argument 可传深链前缀 (默认 blink://open), 以后换第三方客户端改这里即可。
 (function () {
-  var prefix = (typeof $argument === "string" && $argument.trim())
-    ? $argument.trim().replace(/^"|"$/g, "").replace(/\/+$/, "")
+  var argPrefix = "";
+  if (typeof $argument === "string") argPrefix = $argument;
+  else if ($argument && typeof $argument === "object") {
+    argPrefix = $argument.PREFIX || $argument.prefix || "";
+  }
+  var prefix = (typeof argPrefix === "string" && argPrefix.trim())
+    ? argPrefix.trim().replace(/^"|"$/g, "").replace(/\/+$/, "")
     : "blink://open";
 
   var HOSTS = {

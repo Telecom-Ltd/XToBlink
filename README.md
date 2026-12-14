@@ -1,6 +1,6 @@
 # XToBlink
 
-Surge 模块：点击 x.com / twitter.com 的帖子、主页、文章链接（含 t.co 短链）时，自动跳转到第三方 X 客户端 **Blink** 打开。
+Surge 模块 / Loon 插件：点击 x.com / twitter.com 的帖子、主页、文章链接（含 t.co 短链）时，自动跳转到第三方 X 客户端 **Blink** 打开。
 
 ## 原理
 
@@ -20,12 +20,24 @@ Surge 模块：点击 x.com / twitter.com 的帖子、主页、文章链接（�
 
 4. 启用模块后，在 Telegram / Safari 等 App 里点 X 链接即可直达 Blink。
 
+### Loon
+
+1. 前提同上：Loon 已开启 MitM 且 CA 证书已信任，装有 Blink，卸载官方 X。
+2. 在 Loon「插件」里通过 URL 添加：
+
+   ```
+   https://raw.githubusercontent.com/Telecom-Ltd/XToBlink/main/XToBlink.plugin
+   ```
+
+3. 启用插件后点 X 链接即可直达 Blink。换其他第三方客户端时，把插件里两处 `argument="blink://open"` 改成对方的深链前缀。
+
 ## 换其他第三方客户端
 
-模块参数 `PREFIX` 是深链前缀，默认 `blink://open`。以后换其他第三方 X 客户端时，改成对方的深链前缀即可（路径格式需一致：`/post/<id>`、`/profile/<用户名>`、`/article/<id>`）。
+Surge 模块参数 `PREFIX` 是深链前缀，默认 `blink://open`。以后换其他第三方 X 客户端时，改成对方的深链前缀即可（路径格式需一致：`/post/<id>`、`/profile/<用户名>`、`/article/<id>`）。
 
 ## 文件
 
 - `XToBlink.sgmodule` — Surge 模块
+- `XToBlink.plugin` — Loon 插件
 - `x-to-blink-v1.js` — 跳转脚本
 - `test.js` — 本地测试（`node test.js`，13 个用例）
