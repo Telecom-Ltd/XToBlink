@@ -2,6 +2,7 @@
 #!desc = 点击 x.com / twitter.com 的帖子、主页、文章链接 (含 t.co 短链) 时, 自动跳转到第三方客户端 Blink 打开。只拦截页面导航, 不影响 API 请求; 链接加 ?blink_redirect=0 可临时走网页版。需要 Loon MitM 已开启且 CA 证书已信任。注意: 若官方 X 还装着, 系统会优先用通用链接打开官方 X, 需卸载官方 X 才能跳 Blink。
 #!author = Telecom-Ltd
 #!homepage = https://github.com/Telecom-Ltd/XToBlink
+#!icon = https://raw.githubusercontent.com/Telecom-Ltd/XToBlink/main/icon.png
 #!tag = 工具,复写
 #!date = 2026-12-14
 #!loon_version = 3.2.1
