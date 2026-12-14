@@ -41,3 +41,7 @@ Surge 模块参数 `PREFIX` 是深链前缀，默认 `blink://open`。以后换�
 - `XToBlink.plugin` — Loon 插件
 - `x-to-blink-v1.js` — 跳转脚本
 - `test.js` — 本地测试（`node test.js`，13 个用例）
+
+## 开源协议
+
+本项目以 [MIT License](LICENSE) 开源，欢迎自由使用、修改和分发，保留版权声明即可。
